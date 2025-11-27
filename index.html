@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>School Toolkit Portal</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">All-in-one Teacher Toolkit</p>
+        <h1>Manage your classroom with confidence</h1>
+        <p class="subtitle">
+          Attendance, lessons, homework, events, and grades — in one modern dashboard.
+        </p>
+      </div>
+      <nav class="hero-nav">
+        <a href="#attendance">Attendance</a>
+        <a href="#classroom">Classroom</a>
+        <a href="#homework">Homework</a>
+        <a href="#events">Events</a>
+        <a href="#grades">Gradebook</a>
+      </nav>
+    </header>
+
+    <main class="modules">
+      <!-- Attendance -->
+      <section id="attendance" class="module">
+        <div class="module-head">
+          <div>
+            <p class="label">Attendance</p>
+            <h2>Attendance Monitor</h2>
+          </div>
+        </div>
+        <div class="card-grid two">
+          <div class="card form-card">
+            <label for="attendanceId">Student ID</label>
+            <div class="input-row">
+              <input
+                type="text"
+                id="attendanceId"
+                placeholder="Scan or type ID"
+                autocomplete="off"
+              />
+              <button id="attendanceBtn">Mark Attendance</button>
+            </div>
+            <p id="attendanceMsg" class="message" role="status"></p>
+          </div>
+          <div class="card table-card">
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Student ID</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                  </tr>
+                </thead>
+                <tbody id="attendanceBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Classroom Management -->
+      <section id="classroom" class="module">
+        <div class="module-head">
+          <div>
+            <p class="label">Classroom</p>
+            <h2>Lessons, Announcements & Seat Plan</h2>
+          </div>
+        </div>
+        <div class="card-grid three">
+          <article class="card">
+            <h3>Lessons</h3>
+            <form id="lessonForm" class="stack">
+              <input type="text" id="lessonTitle" placeholder="Lesson title" required />
+              <textarea
+                id="lessonDescription"
+                rows="3"
+                placeholder="Description"
+                required
+              ></textarea>
+              <button type="submit">Add Lesson</button>
+            </form>
+            <ul id="lessonsList" class="items"></ul>
+          </article>
+          <article class="card">
+            <h3>Announcements</h3>
+            <form id="announcementForm" class="stack">
+              <textarea
+                id="announcementText"
+                rows="4"
+                placeholder="Share classroom news"
+                required
+              ></textarea>
+              <button type="submit">Add Announcement</button>
+            </form>
+            <ul id="announcementsList" class="items"></ul>
+          </article>
+          <article class="card">
+            <h3>Seat Plan Notes</h3>
+            <form id="seatForm" class="stack">
+              <textarea
+                id="seatNote"
+                rows="4"
+                placeholder="Seat plan observation"
+                required
+              ></textarea>
+              <button type="submit">Add Note</button>
+            </form>
+            <ul id="seatList" class="items"></ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- Homework Tracker -->
+      <section id="homework" class="module">
+        <div class="module-head">
+          <div>
+            <p class="label">Homework</p>
+            <h2>Homework & Deadline Tracker</h2>
+          </div>
+        </div>
+        <div class="card-grid two">
+          <div class="card table-card">
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Subject</th>
+                    <th>Task</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="homeworkBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card form-card floating">
+            <h3>Add Homework</h3>
+            <form id="homeworkForm" class="stack">
+              <input type="text" id="homeworkSubject" placeholder="Subject" required />
+              <input type="text" id="homeworkTask" placeholder="Task details" required />
+              <input type="date" id="homeworkDue" required />
+              <button type="submit">Save Task</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- School Events -->
+      <section id="events" class="module">
+        <div class="module-head">
+          <div>
+            <p class="label">Events</p>
+            <h2>School Event Notifications</h2>
+          </div>
+        </div>
+        <div class="card-grid two">
+          <div class="card form-card">
+            <h3>Add Event</h3>
+            <form id="eventForm" class="stack">
+              <input type="text" id="eventTitle" placeholder="Event title" required />
+              <input type="date" id="eventDate" required />
+              <textarea
+                id="eventDescription"
+                rows="3"
+                placeholder="Description"
+                required
+              ></textarea>
+              <button type="submit">Add Event</button>
+            </form>
+          </div>
+          <div class="card list-card" id="eventList"></div>
+        </div>
+      </section>
+
+      <!-- Gradebook -->
+      <section id="grades" class="module">
+        <div class="module-head">
+          <div>
+            <p class="label">Gradebook</p>
+            <h2>E-Gradebook System</h2>
+          </div>
+          <div class="average-card">
+            <p>Class Average</p>
+            <strong id="gradeAverage">0</strong>
+          </div>
+        </div>
+        <div class="card-grid two">
+          <div class="card form-card">
+            <h3>Add Student Score</h3>
+            <form id="gradeForm" class="stack">
+              <input type="text" id="gradeName" placeholder="Student name" required />
+              <input
+                type="number"
+                id="gradeScore"
+                placeholder="Score (0-100)"
+                min="0"
+                max="100"
+                required
+              />
+              <button type="submit">Add Record</button>
+            </form>
+          </div>
+          <div class="card table-card">
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Score</th>
+                    <th>Grade</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="gradeBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Built for Vercel — single static page, localStorage powered.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
